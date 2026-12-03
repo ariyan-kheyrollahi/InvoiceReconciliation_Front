@@ -1,16 +1,16 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   House,
-  CloudUpload,
-  History,
   ChartNoAxesColumn,
   Settings,
   LogOut,
-  Scale,
   ChevronDown,
   type LucideIcon,
 } from 'lucide-react'
+import tarazMark from '../../assets/icons/icon.png'
 import './Sidebar.css'
+import DateTimeWidget from './DateTimeWidget'
 
 type MenuItem = {
   id: string
@@ -20,21 +20,27 @@ type MenuItem = {
 
 const menuItems: MenuItem[] = [
   { id: 'dashboard', label: 'داشبورد', icon: House },
-  { id: 'new-reconciliation', label: 'مغایرت‌گیری جدید', icon: CloudUpload },
-  { id: 'my-sessions', label: 'جلسات من', icon: History },
   { id: 'reports', label: 'گزارش‌ها', icon: ChartNoAxesColumn },
   { id: 'settings', label: 'تنظیمات', icon: Settings },
 ]
 
 function Sidebar() {
   const [activeId, setActiveId] = useState('dashboard')
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    // بعداً اینجا توکن کاربر هم پاک می‌شود
+    navigate('/login')
+  }
 
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
-        <Scale size={32} />
-        <span>مغایرت‌گیری فاکتور</span>
+        <img src={tarazMark} alt="" width={36} height={36} />
+        <span>تراز | مغایرت گیری هوشمند فاکتورها</span>
       </div>
+
+      <DateTimeWidget />
 
       <nav className="sidebar-nav">
         {menuItems.map((item) => {
@@ -64,7 +70,7 @@ function Sidebar() {
           <ChevronDown size={16} />
         </div>
 
-        <button className="sidebar-item">
+        <button className="sidebar-item" onClick={handleLogout}>
           <LogOut size={20} />
           <span>خروج</span>
         </button>

@@ -1,0 +1,63 @@
+.datetime-widget {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0.75rem 1rem;
+  padding: 0.75rem 1.1rem 0.75rem 0.75rem;
+  border-radius: 0.9rem;
+  background: rgba(128, 128, 128, 0.1);
+  border: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+/* نوار رنگی کنار کارت */
+.datetime-bar {
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  right: 0.5rem;
+  width: 3px;
+  border-radius: 2px;
+  background: #6366f1;
+}
+
+.datetime-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-right: 0.5rem;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.datetime-label svg {
+  color: #6366f1;
+}
+
+.datetime-fa,
+.datetime-en,
+.datetime-month {
+  padding-right: 0.5rem;
+}
+
+.datetime-fa {
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.datetime-en {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.datetime-month {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.datetime-month[dir='ltr'] {
+  text-align: right;
+}

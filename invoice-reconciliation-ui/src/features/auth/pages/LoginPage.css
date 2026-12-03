@@ -1,0 +1,174 @@
+.login-page {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #fcfcff;
+}
+
+/* ---------- موج‌های تزئینی گوشه‌ها ---------- */
+.login-page::before,
+.login-page::after {
+  content: '';
+  position: absolute;
+  width: min(70vw, 720px);
+  aspect-ratio: 700 / 260;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+.login-page::before {
+  top: 0;
+  left: 0;
+  background-image: url('../../../assets/images/login-wave-top.svg');
+}
+
+.login-page::after {
+  bottom: 0;
+  right: 0;
+  background-image: url('../../../assets/images/login-wave-bottom.svg');
+}
+
+/* ---------- دو ستون ---------- */
+.login-form-side,
+.login-logo-side {
+  position: relative;
+  z-index: 1; /* بالاتر از موج‌ها */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+}
+
+/* در موبایل لوگو بالای فرم می‌آید */
+.login-logo-side {
+  order: -1;
+  padding-bottom: 0;
+}
+
+.login-logo {
+  width: min(15rem, 60vw);
+  height: auto;
+}
+
+/* ---------- فرم ---------- */
+.login-form {
+  width: 100%;
+  max-width: 25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.login-heading {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.login-heading h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  color: #1e1b4b;
+}
+
+.login-heading p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #64748b;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.login-field label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e1b4b;
+}
+
+.login-input-wrap {
+  position: relative;
+}
+
+.login-input-wrap input {
+  width: 100%;
+  height: 3rem;
+  box-sizing: border-box;
+  padding: 0 1rem;
+  border: 1px solid #c7cdf0;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  background: #ffffff;
+  color: #1e1b4b;
+}
+
+.login-input-wrap input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+/* دکمه‌ی چشم: همیشه سمت چپ فیلد */
+.login-input-wrap--pass input {
+  padding-left: 2.75rem;
+}
+
+.login-toggle {
+  position: absolute;
+  top: 50%;
+  left: 0.6rem;
+  transform: translateY(-50%);
+  display: flex;
+  padding: 0.25rem;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.login-submit {
+  height: 3rem;
+  border: none;
+  border-radius: 0.75rem;
+  background: linear-gradient(90deg, #4f46e5, #6d5cf5);
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+  transition: box-shadow 0.15s, transform 0.1s;
+}
+
+.login-submit:hover {
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+}
+
+.login-submit:active {
+  transform: translateY(1px);
+}
+
+/* ---------- از عرض 1024 پیکسل به بالا: دو ستون ---------- */
+@media (min-width: 1024px) {
+  .login-page {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .login-page::before,
+  .login-page::after {
+    width: min(46vw, 720px);
+  }
+
+  .login-logo-side {
+    order: 0;
+    padding: 2rem;
+  }
+
+  .login-logo {
+    width: min(26rem, 80%);
+  }
+}
