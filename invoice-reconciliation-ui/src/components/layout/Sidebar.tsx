@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { authService } from '../../features/auth/services/authService'
+import { tokenStorage } from '../../services/api/tokenStorage'
 import {
   House,
   ChartNoAxesColumn,
@@ -28,9 +30,12 @@ function Sidebar() {
   const [activeId, setActiveId] = useState('dashboard')
   const navigate = useNavigate()
 
-  const handleLogout = () => {
-    // بعداً اینجا توکن کاربر هم پاک می‌شود
-    navigate('/login')
+  const user = tokenStorage.getUser()
+  const initials = user?.fullName.trim().slice(0, 2) ?? ''
+
+  const handleLogout = async () => {
+  await authService.logout()
+  navigate('/login', { replace: true })
   }
 
   return (
@@ -62,10 +67,10 @@ function Sidebar() {
 
       <div className="sidebar-footer">
         <div className="sidebar-user">
-          <div className="sidebar-avatar">ع‌ا</div>
+          <div className="sidebar-avatar">{initials}</div>
           <div className="sidebar-user-info">
-            <strong>علی احمدی</strong>
-            <small>مسئول مالیاتی</small>
+            <strong>{user?.fullName}</strong>
+            <small>{user?.role === 'Admin' ? 'مدیر سیستم' : 'کاربر'}</small>
           </div>
           <ChevronDown size={16} />
         </div>

@@ -2,41 +2,53 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Eye, EyeOff } from 'lucide-react'
 import tarazLogo from '../../../assets/images/taraz_login_cover.png'
+import { authService } from '../services/authService'
 import './LoginPage.css'
 
 function LoginPage() {
   const navigate = useNavigate()
 
-  const [username, setUsername] = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault() // جلوگیری از رفرش شدن صفحه
-    // فعلاً بدون بک‌اند: هر ورودی قبول می‌شود
-    navigate('/dashboard')
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setError(null)
+    setLoading(true)
+    try {
+      await authService.login({ email: email.trim(), password })
+      navigate('/dashboard', { replace: true })
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'ورود ناموفق بود.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
     <div className="login-page">
-      {/* ستون فرم (در RTL سمت راست) */}
       <div className="login-form-side">
         <form className="login-form" onSubmit={handleSubmit}>
           <div className="login-heading">
             <h1>ورود به حساب کاربری</h1>
-            <p>برای ورود، نام کاربری و رمز عبور خود را وارد کنید.</p>
+            <p>برای ورود، ایمیل و رمز عبور خود را وارد کنید.</p>
           </div>
 
+          {error && <div className="login-error">{error}</div>}
+
           <div className="login-field">
-            <label htmlFor="username">نام کاربری</label>
+            <label htmlFor="email">ایمیل</label>
             <div className="login-input-wrap login-input-wrap--user">
               <input
-                id="username"
-                type="text"
-                dir="auto"
-                autoComplete="username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                id="email"
+                type="email"
+                dir="ltr"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 required
               />
             </div>
@@ -48,7 +60,7 @@ function LoginPage() {
               <input
                 id="password"
                 type={showPassword ? 'text' : 'password'}
-                dir="auto"
+                dir="ltr"
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -65,13 +77,12 @@ function LoginPage() {
             </div>
           </div>
 
-          <button type="submit" className="login-submit">
-            ورود
+          <button type="submit" className="login-submit" disabled={loading}>
+            {loading ? 'در حال بررسی...' : 'ورود'}
           </button>
         </form>
       </div>
 
-      {/* ستون لوگو (در RTL سمت چپ) */}
       <div className="login-logo-side">
         <img
           className="login-logo"
