@@ -3,12 +3,13 @@ import { tokenStorage } from '../../../services/api/tokenStorage'
 import type { AuthResponse, UserDto } from '../../../types/auth'
 
 export interface LoginPayload {
-  email: string
+  username: string
   password: string
 }
 
 export const authService = {
   async login(payload: LoginPayload): Promise<AuthResponse> {
+    tokenStorage.clear() // <-- این خط اضافه شده است 20-09-05
     const data = await apiRequest<AuthResponse>('/api/auth/login', {
       method: 'POST',
       body: JSON.stringify(payload),

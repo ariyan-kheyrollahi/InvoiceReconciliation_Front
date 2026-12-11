@@ -17,7 +17,7 @@ function DashboardPage() {
     <div>
       <h1>داشبورد</h1>
       {error && <p style={{ color: '#dc2626' }}>{error}</p>}
-      {me && <p>خوش آمدی {me.fullName} ({me.email}) | نقش: {me.role}</p>}
+      {me && <p>خوش آمدی {me.fullName} ({me.userName}) | نقش: {me.role}</p>}
     </div>
   )
 }

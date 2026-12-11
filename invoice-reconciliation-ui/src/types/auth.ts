@@ -1,7 +1,7 @@
 export interface UserDto {
   id: string
   fullName: string
-  email: string
+  userName: string
   role: string
   isActive: boolean
   createdAtUtc: string

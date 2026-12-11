@@ -2,13 +2,14 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Eye, EyeOff } from 'lucide-react'
 import tarazLogo from '../../../assets/images/taraz_login_cover.png'
+import { ApiError } from '../../../services/api/httpClient'
 import { authService } from '../services/authService'
 import './LoginPage.css'
 
 function LoginPage() {
   const navigate = useNavigate()
 
-  const [email, setEmail] = useState('')
+  const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -19,10 +20,14 @@ function LoginPage() {
     setError(null)
     setLoading(true)
     try {
-      await authService.login({ email: email.trim(), password })
+      await authService.login({ username: username.trim(), password })
       navigate('/dashboard', { replace: true })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'ورود ناموفق بود.')
+      if (err instanceof ApiError && err.status === 401) {
+        setError('نام کاربری یا رمز عبور اشتباه است.')
+      } else {
+        setError(err instanceof Error ? err.message : 'ورود ناموفق بود.')
+      }
     } finally {
       setLoading(false)
     }
@@ -34,21 +39,25 @@ function LoginPage() {
         <form className="login-form" onSubmit={handleSubmit}>
           <div className="login-heading">
             <h1>ورود به حساب کاربری</h1>
-            <p>برای ورود، ایمیل و رمز عبور خود را وارد کنید.</p>
+            <p>برای ورود، نام کاربری و رمز عبور خود را وارد کنید.</p>
           </div>
 
           {error && <div className="login-error">{error}</div>}
 
           <div className="login-field">
-            <label htmlFor="email">ایمیل</label>
+            <label htmlFor="username">نام کاربری</label>
             <div className="login-input-wrap login-input-wrap--user">
               <input
-                id="email"
-                type="email"
+                id="username"
+                type="text"
                 dir="ltr"
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="username"
+                minLength={3}
+                maxLength={30}
+                pattern="[a-zA-Z0-9._-]+"
+                title="فقط حروف انگلیسی، عدد، نقطه، خط تیره و زیرخط"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
                 required
               />
             </div>
